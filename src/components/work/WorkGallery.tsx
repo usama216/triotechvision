@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import clsx from "clsx";
+import { VideoCard } from "@/components/media/VideoCard";
+import { niches, videos } from "@/content/portfolio";
+
+/**
+ * Filterable wall of every portfolio video. Tabs sync with the URL hash (#ecommerce, #ugc …)
+ * so service pages and the Contents index can deep-link to a niche.
+ */
+export function WorkGallery() {
+  const [filter, setFilter] = useState("all");
+
+  useEffect(() => {
+    const read = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (niches.some((n) => n.slug === h)) setFilter(h);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+
+  const pick = (slug: string) => {
+    setFilter(slug);
+    history.replaceState(null, "", slug === "all" ? location.pathname : `#${slug}`);
+  };
+
+  const list = filter === "all" ? videos : videos.filter((v) => v.niche === filter);
+  const tabs = [{ slug: "all", name: "All work", count: videos.length }, ...niches.map((n) => ({ slug: n.slug, name: n.name, count: videos.filter((v) => v.niche === n.slug).length }))];
+
+  return (
+    <div>
+      <div role="tablist" aria-label="Filter by niche" className="mask-fade-x -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none]">
+        {tabs.map((t) => (
+          <button
+            key={t.slug}
+            role="tab"
+            type="button"
+            aria-selected={filter === t.slug}
+            onClick={() => pick(t.slug)}
+            className={clsx(
+              "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[14px] font-semibold transition-colors",
+              filter === t.slug ? "border-teal bg-teal text-ink" : "border-white/12 text-mute hover:border-white/30 hover:text-paper",
+            )}
+          >
+            {t.name}
+            <span className={clsx("font-mono text-[11px]", filter === t.slug ? "text-ink/70" : "text-dim")}>{t.count}</span>
+          </button>
+        ))}
+      </div>
+      <ul key={filter} className="mt-10 columns-2 gap-3 md:columns-3 lg:columns-4 [&>li]:mb-3 [&>li]:break-inside-avoid">
+        {list.map((v, i) => (
+          <li key={v.id} className="rise" style={{ "--rise-delay": `${Math.min(i, 12) * 40}ms` } as React.CSSProperties}>
+            <VideoCard video={v} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
