@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { LogoMark } from "@/components/ui/Logo";
 import { nicheBySlug, type Video } from "@/content/portfolio";
 
-const ratio = { "9:16": "aspect-[9/16]", "16:9": "aspect-video", "1:1": "aspect-square" } as const;
+const ratio = { "9:16": "aspect-[9/16]", "16:9": "aspect-video", "1:1": "aspect-square", "4:5": "aspect-[4/5]" } as const;
 
 /**
  * Static poster card (no JS). Used for thumbnails and blurred backdrops.

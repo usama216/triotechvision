@@ -39,7 +39,7 @@ export function FanDeck({ videos, className }: { videos: Video[]; className?: st
                 dist === 0 && "ring-teal/50",
               )}
             >
-              <LoopVideo src={video.src} poster={video.poster} mode="inview" />
+              <LoopVideo src={video.preview ?? video.src} poster={video.poster} mode="inview" />
             </span>
           </button>
         );

@@ -4,7 +4,7 @@ import data from "./portfolio.json";
  * Portfolio = src/content/portfolio.json (one JSON entry per video).
  * This file only adds types and helpers — edit the JSON to add or swap videos.
  */
-export type Aspect = "9:16" | "16:9" | "1:1";
+export type Aspect = "9:16" | "16:9" | "1:1" | "4:5";
 
 export type Video = {
   id: string;
@@ -12,6 +12,8 @@ export type Video = {
   title: string;
   aspect: Aspect;
   src?: string;
+  /** short, silent, low-res loop for hover/auto-play spots; falls back to src */
+  preview?: string;
   poster?: string;
   vimeo?: string;
   youtube?: string;
@@ -37,10 +39,15 @@ export type BeforeAfter = {
   title: string;
   label: string;
   aspect: Aspect;
-  raw: string;
-  edited: string;
   poster: string;
-  rawPoster: string;
+  /** one designed video showing raw and edit together (as published by the agency) */
+  combined?: string;
+  /** short muted loop of the combined video */
+  preview?: string;
+  /** or: two separate, equal-length clips for the drag slider */
+  raw?: string;
+  edited?: string;
+  rawPoster?: string;
   source?: string;
 };
 
@@ -67,5 +74,8 @@ export type Chapter = (typeof chapters)[number];
 export const fanVideos = ["street", "ai", "ugc", "ecommerce", "local", "podcast", "real-estate"]
   .map((slug) => videos.find((v) => v.niche === slug && v.aspect === "9:16"))
   .filter(Boolean) as Video[];
+
+/** mixed-format reels for the 3D orbit in the hero: one per niche */
+export const orbitVideos = [...featured.filter((v) => v.src && v.aspect !== "16:9"), ...featured.filter((v) => v.src && v.aspect === "16:9")].slice(0, 11);
 
 export const totalVideos = videos.length;

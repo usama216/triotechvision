@@ -19,10 +19,10 @@ export function ReelViewer({ chapter }: { chapter: Chapter }) {
   const before = items.slice(0, active).slice(-3);
   const after = items.slice(active + 1, active + 4);
   const go = (i: number) => setActive((i + items.length) % items.length);
-  const vertical = video.aspect === "9:16";
+  const vertical = video.aspect !== "16:9";
 
   const thumb = (i: number) => (
-    <li key={items[i].id} className={clsx("hidden sm:block", items[i].aspect === "9:16" ? "w-[clamp(56px,7vw,96px)]" : "w-[clamp(110px,13vw,170px)]")}>
+    <li key={items[i].id} className={clsx("hidden sm:block", items[i].aspect !== "16:9" ? "w-[clamp(56px,7vw,96px)]" : "w-[clamp(110px,13vw,170px)]")}>
       <button type="button" onClick={() => go(i)} aria-label={`Show ${items[i].title}`} className="block w-full overflow-hidden rounded-lg opacity-70 ring-1 ring-white/10 transition hover:opacity-100">
         <ReelCard video={items[i]} sizes="170px" />
       </button>

@@ -1,7 +1,9 @@
+import clsx from "clsx";
 import { VideoCard } from "@/components/media/VideoCard";
 import { Button } from "@/components/ui/Button";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { featured, niches, totalVideos } from "@/content/portfolio";
+import { balance } from "@/lib/masonry";
 
 /** One video from every niche — hover to play, click for sound. Masonry so 9:16 and 16:9 mix naturally. */
 export function FeaturedWork() {
@@ -26,14 +28,21 @@ export function FeaturedWork() {
           </div>
         </div>
 
-        <ul className="mt-14 columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4">
-          {featured.map((v, i) => (
-            <li key={v.id} className="reveal mb-3 break-inside-avoid md:mb-4" style={{ "--reveal-delay": `${(i % 4) * 70}ms` } as React.CSSProperties}>
-              <VideoCard video={v} />
-            </li>
-          ))}
-        </ul>
+        {[2, 4].map((n) => (
+          <div key={n} className={clsx("mt-14 grid gap-3 md:gap-4", n === 2 ? "grid-cols-2 lg:hidden" : "hidden grid-cols-4 lg:grid")}>
+            {balance(featured, n).map((col, c) => (
+              <ul key={c} className="flex flex-col gap-3 md:gap-4">
+                {col.map((v, i) => (
+                  <li key={v.id} className="reveal" style={{ "--reveal-delay": `${((c + i) % 4) * 70}ms` } as React.CSSProperties}>
+                    <VideoCard video={v} />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))}
       </div>
     </section>
   );
 }
+

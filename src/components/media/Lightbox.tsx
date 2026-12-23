@@ -8,7 +8,7 @@ export type LightboxItem = {
   title: string;
   src?: string;
   poster?: string;
-  aspect: "9:16" | "16:9" | "1:1";
+  aspect: "9:16" | "16:9" | "1:1" | "4:5";
   vimeo?: string;
   youtube?: string;
   label?: string;
@@ -59,6 +59,7 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
                 item.aspect === "9:16" && "aspect-[9/16] h-[min(80dvh,860px)]",
                 item.aspect === "16:9" && "aspect-video w-[min(92vw,1180px)]",
                 item.aspect === "1:1" && "aspect-square h-[min(80dvh,760px)]",
+                item.aspect === "4:5" && "aspect-[4/5] h-[min(80dvh,820px)]",
               )}
             >
               {embed ? (

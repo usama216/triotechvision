@@ -42,9 +42,14 @@ npm run lint && npm run typecheck
 3. In `src/content/portfolio.json`, edit the entry under `videos` that has the same `id`, or add a new one:
 
 ```json
-{ "id": "ecom-3", "niche": "ecommerce", "title": "Skincare launch ad", "aspect": "9:16",
-  "src": "/media/work/ecom-3.mp4", "poster": "/media/work/ecom-3.jpg",
-  "uploadDate": "2026-12-01", "duration": "0:32" }
+{ "id": "ecom-3", "niche": "ecommerce", "title": "Skincare launch ad", "aspect": "9:16", "duration": "0:32",
+  "src": "/media/work/ecom-3.mp4", "preview": "/media/work/ecom-3-preview.mp4", "poster": "/media/work/ecom-3.jpg" }
+```
+
+`src` is the full video with sound (opens in the lightbox). `preview` is a short silent loop (about 8 seconds, 480p, under 1 MB) used for hover, autoplay and the 3D hero. Make one with:
+
+```bash
+ffmpeg -i ecom-3.mp4 -t 8 -an -vf "scale=480:-2" -c:v libx264 -crf 29 -movflags +faststart ecom-3-preview.mp4
 ```
 
 Notes:
@@ -52,7 +57,8 @@ Notes:
 - `aspect` is `9:16`, `16:9` or `1:1`.
 - `"featured": true` puts the video on the home page "Featured work" grid, one per niche.
 - A video that has `poster` + `uploadDate` gets `VideoObject` structured data, so it can appear in Google video results. Leave `uploadDate` off the dummy videos.
-- Before/after pairs live under `beforeAfter`, with `raw` and `edited` clips that are the same length.
+- Before/after entries under `beforeAfter` use either `combined` (one designed video that already shows raw and edit together, plus a `preview`) or separate `raw` + `edited` clips of the same length (shown with a drag slider).
+- The 3D hero orbit uses the featured videos automatically (`orbitVideos` in `portfolio.ts`).
 - The showreel is under `showreel`:
   - `src` is 16:9.
   - `vertical` is the 9:16 version used on phones.
@@ -102,7 +108,9 @@ Add an object to `src/content/testimonials.ts` with the next `id`, the text **ex
 - [ ] Real logo SVG replaces the placeholder mark
 - [ ] `src/lib/site.ts`: email, WhatsApp number, Calendly URL, Instagram/Facebook/LinkedIn URLs
 - [ ] Certification badge images (`certifications[].badge`) and official tool icons (`tools.ts`)
-- [ ] Real videos, posters and the showreel replace the dummy previews in `portfolio.json` (check each `aspect`)
+- [x] Real portfolio and before/after videos (from the client's Drive links) are in
+- [ ] Real showreel replaces the dummy `showreel.mp4` / `showreel-vertical.mp4`
+- [ ] Move `public/media` to a video CDN (Bunny Stream, Cloudinary or Vimeo) before launch: it is ~360 MB and should not live in git
 - [ ] `.env`: all keys in `.env.example`
 - [ ] Deploy (Vercel recommended), connect the domain, submit `/sitemap.xml` in Google Search Console
 - [ ] Test the Pixel and CAPI with Meta Test Events, and GA4 with DebugView, **before Jan 1, 2027**

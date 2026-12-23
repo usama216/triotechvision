@@ -52,7 +52,7 @@ export default function ServicesPage() {
                   </div>
                   {clip && (
                     <div className="relative aspect-[9/16] w-24 self-start overflow-hidden rounded-xl ring-1 ring-white/10 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-rotate-3 md:w-32">
-                      <LoopVideo src={clip.src} poster={clip.poster} mode="inview" className="absolute inset-0" />
+                      <LoopVideo src={clip.preview ?? clip.src} poster={clip.poster} mode="inview" className="absolute inset-0" />
                     </div>
                   )}
                 </Link>

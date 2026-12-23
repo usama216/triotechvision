@@ -33,7 +33,7 @@ export function VideoWall() {
                   aria-label={`Play ${v.title}`}
                   className={clsx(
                     "group relative block overflow-hidden rounded-xl ring-1 ring-white/10 transition duration-500 hover:ring-teal/60",
-                    v.aspect === "9:16" ? "h-[clamp(180px,22vw,260px)] aspect-[9/16]" : "h-[clamp(180px,22vw,260px)] aspect-video",
+                    "h-[clamp(180px,22vw,260px)] " + ({ "9:16": "aspect-[9/16]", "4:5": "aspect-[4/5]", "1:1": "aspect-square", "16:9": "aspect-video" } as const)[v.aspect],
                   )}
                 >
                   {v.poster && <Image src={v.poster} alt="" fill sizes="460px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}

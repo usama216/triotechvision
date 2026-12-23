@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { VideoCard } from "@/components/media/VideoCard";
 import { niches, videos } from "@/content/portfolio";
+import { balance } from "@/lib/masonry";
 
 /**
  * Filterable wall of every portfolio video. Tabs sync with the URL hash (#ecommerce, #ugc …)
@@ -50,13 +51,19 @@ export function WorkGallery() {
           </button>
         ))}
       </div>
-      <ul key={filter} className="mt-10 columns-2 gap-3 md:columns-3 lg:columns-4 [&>li]:mb-3 [&>li]:break-inside-avoid">
-        {list.map((v, i) => (
-          <li key={v.id} className="rise" style={{ "--rise-delay": `${Math.min(i, 12) * 40}ms` } as React.CSSProperties}>
-            <VideoCard video={v} />
-          </li>
-        ))}
-      </ul>
+      {[2, 3, 4].map((n) => (
+        <div key={`${filter}-${n}`} className={clsx("mt-10 grid gap-3", n === 2 ? "grid-cols-2 md:hidden" : n === 3 ? "hidden grid-cols-3 md:grid lg:hidden" : "hidden grid-cols-4 lg:grid")}>
+          {balance(list, n).map((col, c) => (
+            <ul key={c} className="flex flex-col gap-3">
+              {col.map((v, i) => (
+                <li key={v.id} className="rise" style={{ "--rise-delay": `${Math.min(i * n + c, 12) * 40}ms` } as React.CSSProperties}>
+                  <VideoCard video={v} />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

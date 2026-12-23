@@ -16,7 +16,7 @@ export function ChapterOpener({
   const H = headingLevel;
   const featured = chapter.videos[0];
   const n = chapter.videos.length;
-  const vertical = featured.aspect === "9:16";
+  const vertical = featured.aspect !== "16:9";
 
   return (
     <div className={clsx("relative isolate overflow-hidden", className)} style={{ backgroundColor: chapter.tint }}>
@@ -42,7 +42,7 @@ export function ChapterOpener({
               vertical ? "aspect-[9/16] w-[min(62vw,290px)]" : "aspect-video w-[min(86vw,520px)]",
             )}
           >
-            <LoopVideo src={featured.src} poster={featured.poster} mode="inview" />
+            <LoopVideo src={featured.preview ?? featured.src} poster={featured.poster} mode="inview" />
           </div>
         </div>
       </div>
