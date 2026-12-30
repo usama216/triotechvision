@@ -19,7 +19,7 @@ export function ContentsIndex() {
 
         <ol className="mt-8 border-t border-white/[0.09]">
           {services.map((s, i) => {
-            const thumb = videosFor(s.niches[0]).find((v) => v.aspect === "9:16") ?? videosFor(s.niches[0])[0];
+            const thumb = videosFor(s.niches[0]).find((v) => v.aspect === "9:16" && v.featured) ?? videosFor(s.niches[0]).find((v) => v.aspect === "9:16") ?? videosFor(s.niches[0])[0];
             return (
               <li key={s.slug} className="reveal" style={{ "--reveal-delay": `${i * 50}ms` } as React.CSSProperties}>
                 <Link

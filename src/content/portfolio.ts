@@ -1,3 +1,4 @@
+import { media } from "@/lib/media";
 import data from "./portfolio.json";
 
 /**
@@ -52,9 +53,16 @@ export type BeforeAfter = {
 };
 
 export const niches = data.niches as Niche[];
-export const videos = data.videos as Video[];
-export const beforeAfter = data.beforeAfter as BeforeAfter[];
-export const showreel = data.showreel;
+export const videos = (data.videos as Video[]).map((v) => ({ ...v, src: media(v.src), preview: media(v.preview), poster: media(v.poster) }));
+export const beforeAfter = (data.beforeAfter as BeforeAfter[]).map((b) => ({
+  ...b,
+  poster: media(b.poster),
+  combined: media(b.combined),
+  preview: media(b.preview),
+  raw: media(b.raw),
+  edited: media(b.edited),
+  rawPoster: media(b.rawPoster),
+}));
 
 export const nicheBySlug = (slug: string) => niches.find((n) => n.slug === slug);
 export const videosFor = (slug: string) => videos.filter((v) => v.niche === slug);
@@ -72,7 +80,7 @@ export type Chapter = (typeof chapters)[number];
 
 /** seven vertical reels for the fanned hero deck */
 export const fanVideos = ["street", "ai", "ugc", "ecommerce", "local", "podcast", "real-estate"]
-  .map((slug) => videos.find((v) => v.niche === slug && v.aspect === "9:16"))
+  .map((slug) => videos.find((v) => v.niche === slug && v.aspect === "9:16" && v.featured) ?? videos.find((v) => v.niche === slug && v.aspect === "9:16"))
   .filter(Boolean) as Video[];
 
 /** mixed-format reels for the 3D orbit in the hero: one per niche */

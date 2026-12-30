@@ -1,13 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import clsx from "clsx";
 import { useLightbox } from "@/components/media/Lightbox";
+import { LoopVideo } from "@/components/media/LoopVideo";
 import { nicheBySlug, videos } from "@/content/portfolio";
 
 /**
- * Two counter-scrolling rows of every portfolio piece (posters only — cheap),
- * pausing on hover. Click any tile to watch it in the lightbox.
+ * Two counter-scrolling rows of every portfolio piece, each tile playing its muted preview
+ * while on screen (off-screen tiles stay unloaded/paused). Pauses on hover; click for sound.
  */
 export function VideoWall() {
   const open = useLightbox();
@@ -36,7 +36,7 @@ export function VideoWall() {
                     "h-[clamp(180px,22vw,260px)] " + ({ "9:16": "aspect-[9/16]", "4:5": "aspect-[4/5]", "1:1": "aspect-square", "16:9": "aspect-video" } as const)[v.aspect],
                   )}
                 >
-                  {v.poster && <Image src={v.poster} alt="" fill sizes="460px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                  <LoopVideo src={v.preview ?? v.src} poster={v.poster} mode="inview" className="absolute inset-0 transition-transform duration-700 group-hover:scale-105" />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                   <span className="absolute inset-x-0 bottom-0 translate-y-2 p-3 text-left text-[13px] font-semibold text-paper opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                     {v.title}

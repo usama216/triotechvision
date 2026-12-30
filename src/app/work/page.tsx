@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BeforeAfter } from "@/components/home/BeforeAfter";
 import { FinalCta } from "@/components/home/FinalCta";
-import { Showreel } from "@/components/home/Showreel";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ReelCard } from "@/components/media/ReelCard";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -46,8 +45,6 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
-
-      <Showreel />
 
       <BeforeAfter index="02" />
 

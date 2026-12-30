@@ -49,7 +49,7 @@ export function ReelViewer({ chapter }: { chapter: Chapter }) {
             {before.map((v) => thumb(items.indexOf(v)))}
           </ul>
           <div className={vertical ? "w-[min(68vw,330px)]" : "w-[min(88vw,640px)]"}>
-            <VideoCard key={video.id} video={video} showMeta={false} className="ring-cream/40" />
+            <VideoCard key={video.id} video={video} showMeta={false} autoplay className="ring-cream/40" />
             <p className="mt-4 text-center text-[14px] text-paper/80">{video.title}</p>
           </div>
           <ul className="flex gap-2 md:gap-3">

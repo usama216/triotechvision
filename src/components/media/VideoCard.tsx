@@ -9,17 +9,20 @@ import { LoopVideo } from "./LoopVideo";
 
 const ratio = { "9:16": "aspect-[9/16]", "16:9": "aspect-video", "1:1": "aspect-square", "4:5": "aspect-[4/5]" } as const;
 
-/** Hover-to-play portfolio card. Click opens the lightbox with sound. */
+/** Portfolio card: plays on hover (or in view with `autoplay`). Click opens the lightbox with sound. */
 export function VideoCard({
   video,
   className,
   showMeta = true,
   size = "md",
+  autoplay = false,
 }: {
   video: Video;
   className?: string;
   showMeta?: boolean;
   size?: "sm" | "md" | "lg";
+  /** play muted while in view instead of on hover */
+  autoplay?: boolean;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const open = useLightbox();
@@ -37,7 +40,7 @@ export function VideoCard({
         className,
       )}
     >
-      <LoopVideo src={video.preview ?? video.src} poster={video.poster} mode="hover" hoverTarget={ref} className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
+      <LoopVideo src={video.preview ?? video.src} poster={video.poster} mode={autoplay ? "inview" : "hover"} hoverTarget={ref} className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
 
       {/* gradient + meta */}
       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-black/0 opacity-90 transition-opacity group-hover:opacity-60" />

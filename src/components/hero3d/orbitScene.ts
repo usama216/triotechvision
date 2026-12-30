@@ -185,59 +185,86 @@ export function mountOrbit(container: HTMLElement, opts: Options) {
   ring.rotation.x = 0.05;
   scene.add(ring);
   const H = compact ? 2.5 : 2.35;
-  const gap = 0.22;
-  const arcs = items.map((it) => H * ratioOf(it.aspect));
-  const total = arcs.reduce((a, b) => a + b, 0) + gap * items.length;
+  const minGap = 0.2;
+  const arcOf = (it: OrbitItem) => H * ratioOf(it.aspect);
+  const total = items.reduce((sum, it) => sum + arcOf(it) + minGap, 0);
   const R = Math.max(compact ? 4.2 : 4.8, total / (Math.PI * 2));
+  const C = Math.PI * 2 * R;
+
+  // close the ring: repeat the reels until the circumference is full, then spread the rest evenly
+  const slots: OrbitItem[] = [];
+  let used = 0;
+  for (let k = 0; items.length && k < items.length * 4; k++) {
+    const it = items[k % items.length];
+    if (k >= items.length && used + arcOf(it) + minGap > C) break;
+    slots.push(it);
+    used += arcOf(it) + minGap;
+  }
+  const gap = minGap + (C - used) / Math.max(slots.length, 1);
+
   const masks = new Map<string, THREE.Texture>();
   const loader = new THREE.TextureLoader();
   const panels: THREE.Mesh[] = [];
+  // one <video>/texture per reel, shared by its repeats
+  const media = new Map<string, { mats: THREE.MeshBasicMaterial[]; map?: THREE.Texture; live: boolean }>();
+  const applyMap = (entry: { mats: THREE.MeshBasicMaterial[]; map?: THREE.Texture }) =>
+    entry.mats.forEach((m) => {
+      m.map = entry.map!;
+      m.color.set("#ffffff");
+      m.needsUpdate = true;
+    });
   let theta = 0;
 
-  items.forEach((it, i) => {
-    const len = arcs[i] / R;
-    const geo = new THREE.CylinderGeometry(R, R, H, 24, 1, true, theta, len);
+  slots.forEach((it) => {
+    const len = arcOf(it) / R;
+    const start = theta;
+    const geo = new THREE.CylinderGeometry(R, R, H, 24, 1, true, start, len);
     geo.translate(0, -1.05, 0);
     theta += len + gap / R;
 
     if (!masks.has(it.aspect)) masks.set(it.aspect, roundedMask(ratioOf(it.aspect)));
     const mat = new THREE.MeshBasicMaterial({ color: "#1a2333", alphaMap: masks.get(it.aspect)!, transparent: true, side: THREE.DoubleSide });
-    // cylinder UVs run opposite to the outward view, flip so text reads correctly
-    const flip = (t: THREE.Texture) => {
-      t.colorSpace = THREE.SRGBColorSpace;
-      return t;
-    };
     readableBothSides(mat);
-    if (it.poster) {
-      loader.load(it.poster, (t) => {
-        if (mat.map) return;
-        mat.map = flip(t);
-        mat.color.set("#ffffff");
-        mat.needsUpdate = true;
-        disposables.push(t);
-      });
+
+    let entry = media.get(it.id);
+    if (!entry) {
+      const e: { mats: THREE.MeshBasicMaterial[]; map?: THREE.Texture; live: boolean } = { mats: [], live: false };
+      entry = e;
+      media.set(it.id, e);
+      if (it.poster) {
+        loader.load(it.poster, (t) => {
+          t.colorSpace = THREE.SRGBColorSpace;
+          disposables.push(t);
+          if (e.live) return;
+          e.map = t;
+          applyMap(e);
+        });
+      }
+      if (it.src) {
+        const v = document.createElement("video");
+        v.src = it.src;
+        v.muted = true;
+        v.loop = true;
+        v.playsInline = true;
+        v.preload = "auto";
+        v.crossOrigin = "anonymous";
+        v.addEventListener(
+          "playing",
+          () => {
+            const vt = new THREE.VideoTexture(v);
+            vt.colorSpace = THREE.SRGBColorSpace;
+            disposables.push(vt);
+            e.live = true;
+            e.map = vt;
+            applyMap(e);
+          },
+          { once: true },
+        );
+        videos.push(v);
+      }
     }
-    if (it.src) {
-      const v = document.createElement("video");
-      v.src = it.src;
-      v.muted = true;
-      v.loop = true;
-      v.playsInline = true;
-      v.preload = "auto";
-      v.crossOrigin = "anonymous";
-      v.addEventListener(
-        "playing",
-        () => {
-          const vt = flip(new THREE.VideoTexture(v));
-          mat.map = vt;
-          mat.color.set("#ffffff");
-          mat.needsUpdate = true;
-          disposables.push(vt);
-        },
-        { once: true },
-      );
-      videos.push(v);
-    }
+    entry.mats.push(mat);
+    if (entry.map) applyMap(entry);
 
     const mesh = new THREE.Mesh(geo, mat);
     mesh.userData.id = it.id;
@@ -247,7 +274,7 @@ export function mountOrbit(container: HTMLElement, opts: Options) {
 
     // thin teal edge behind each panel
     const edge = new THREE.Mesh(
-      new THREE.CylinderGeometry(R - 0.02, R - 0.02, H + 0.05, 24, 1, true, theta - len - gap / R - 0.004, len + 0.008),
+      new THREE.CylinderGeometry(R - 0.02, R - 0.02, H + 0.05, 24, 1, true, start - 0.004, len + 0.008),
       new THREE.MeshBasicMaterial({ color: TEAL, transparent: true, opacity: 0.22, side: THREE.BackSide, alphaMap: masks.get(it.aspect)! }),
     );
     edge.geometry.translate(0, -1.05, 0);

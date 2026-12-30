@@ -188,7 +188,6 @@
       "title": "Yolanda's UGC",
       "aspect": "9:16",
       "duration": "0:28",
-      "featured": true,
       "src": "/media/work/ugc-yolanda.mp4",
       "preview": "/media/work/ugc-yolanda-preview.mp4",
       "poster": "/media/work/ugc-yolanda.jpg",
@@ -203,7 +202,8 @@
       "src": "/media/work/ugc-skin-product.mp4",
       "preview": "/media/work/ugc-skin-product-preview.mp4",
       "poster": "/media/work/ugc-skin-product.jpg",
-      "source": "https://drive.google.com/open?id=1Us6X2PgJC7toHyGO79YmgR5fQbTTQOX4"
+      "source": "https://drive.google.com/open?id=1Us6X2PgJC7toHyGO79YmgR5fQbTTQOX4",
+      "featured": true
     },
     {
       "id": "local-dental",
@@ -500,10 +500,5 @@
       "poster": "/media/work/ba-real-estate-2.jpg",
       "source": "https://drive.google.com/open?id=1sECmZ08AqtlDO-wJYEV7f-GHvLeMfWWV"
     }
-  ],
-  "showreel": {
-    "src": "/media/showreel.mp4",
-    "poster": "/media/showreel.jpg",
-    "vertical": "/media/showreel-vertical.mp4"
-  }
+  ]
 }

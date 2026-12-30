@@ -24,7 +24,7 @@ npm run lint && npm run typecheck
 | What | File |
 |---|---|
 | Business details (email, WhatsApp, Calendly, socials), stats, certifications | `src/lib/site.ts` |
-| **Portfolio**: every video, niche and before/after pair, plus the showreel | `src/content/portfolio.json` |
+| **Portfolio**: every video, niche and before/after pair | `src/content/portfolio.json` |
 | Service landing pages (`/ecommerce-ad-editing` …): copy, SEO, FAQs, which niches and reviews appear | `src/content/services.ts` |
 | "What we offer" menu | `src/content/offer.ts` |
 | Testimonials (verbatim, never edit) | `src/content/testimonials.ts` |
@@ -59,10 +59,6 @@ Notes:
 - A video that has `poster` + `uploadDate` gets `VideoObject` structured data, so it can appear in Google video results. Leave `uploadDate` off the dummy videos.
 - Before/after entries under `beforeAfter` use either `combined` (one designed video that already shows raw and edit together, plus a `preview`) or separate `raw` + `edited` clips of the same length (shown with a drag slider).
 - The 3D hero orbit uses the featured videos automatically (`orbitVideos` in `portfolio.ts`).
-- The showreel is under `showreel`:
-  - `src` is 16:9.
-  - `vertical` is the 9:16 version used on phones.
-  - It should be 30–45 seconds and end on the logo.
 
 Videos load only when they come near the viewport and play muted on hover or when in view. A click opens the lightbox with sound. Page speed stays good however many videos you add.
 
@@ -109,7 +105,7 @@ Add an object to `src/content/testimonials.ts` with the next `id`, the text **ex
 - [ ] `src/lib/site.ts`: email, WhatsApp number, Calendly URL, Instagram/Facebook/LinkedIn URLs
 - [ ] Certification badge images (`certifications[].badge`) and official tool icons (`tools.ts`)
 - [x] Real portfolio and before/after videos (from the client's Drive links) are in
-- [ ] Real showreel replaces the dummy `showreel.mp4` / `showreel-vertical.mp4`
+- [ ] Showreel: the section was removed with its dummy video. When the client sends a real one, restore `src/components/home/Showreel.tsx` from git history (commit ff272c8) and add a `showreel` entry to `portfolio.json`
 - [ ] Move `public/media` to a video CDN (Bunny Stream, Cloudinary or Vimeo) before launch: it is ~360 MB and should not live in git
 - [ ] `.env`: all keys in `.env.example`
 - [ ] Deploy (Vercel recommended), connect the domain, submit `/sitemap.xml` in Google Search Console

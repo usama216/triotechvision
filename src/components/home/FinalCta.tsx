@@ -44,15 +44,6 @@ export function FinalCta() {
         </div>
         <FanDeck videos={[...fanVideos].reverse()} className="mt-14" />
       </div>
-      <div className="relative z-20 border-t border-white/[0.07] bg-black py-6">
-        <p className="shell meta flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-mute">
-          <span>24–48h turnaround</span>
-          <span>·</span>
-          <span>Avg. response 0–4h</span>
-          <span>·</span>
-          <span className="text-paper/80">{site.tagline}</span>
-        </p>
-      </div>
     </section>
   );
 }

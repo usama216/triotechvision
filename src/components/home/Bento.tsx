@@ -73,12 +73,10 @@ export function Bento() {
             />
             <DotGlobe />
             <h3 className="display text-[clamp(1.8rem,2.8vw,2.5rem)]">
-              Based in Pakistan.
+             
               <span className="block text-teal-bright">Working in your time zone.</span>
             </h3>
-            <p className="mt-3 max-w-xs text-[15px] text-mute">
-              GMT+5, average response in 0–4 hours. English, Urdu and Punjabi. Clients worldwide.
-            </p>
+          
           </Card>
 
           <Card className="md:col-span-3">

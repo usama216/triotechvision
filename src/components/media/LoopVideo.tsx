@@ -5,7 +5,7 @@ import clsx from "clsx";
 
 /**
  * Muted, looping, inline video that costs nothing until it's near the viewport.
- *  - "inview": plays while visible (hero fan, showreel)
+ *  - "inview": plays while visible (hero fan)
  *  - "hover":  plays on hover with a mouse; on touch screens plays while mostly in view
  * Honours prefers-reduced-motion (stays on the poster unless hovered).
  */
@@ -25,6 +25,8 @@ export function LoopVideo({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
+  /** should be playing right now (in view, or hovered) — applied once the src is attached */
+  const want = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -33,8 +35,14 @@ export function LoopVideo({
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const autoInView = !reduced && (mode === "inview" || !finePointer);
 
-    const play = () => el.play().catch(() => {});
-    const pause = () => el.pause();
+    const play = () => {
+      want.current = true;
+      if (el.getAttribute("src")) el.play().catch(() => {});
+    };
+    const pause = () => {
+      want.current = false;
+      el.pause();
+    };
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -72,6 +80,11 @@ export function LoopVideo({
       }
     };
   }, [src, mode, hoverTarget]);
+
+  // the src is attached on the render after it first comes near; start it if it was meant to be playing
+  useEffect(() => {
+    if (near && want.current) ref.current?.play().catch(() => {});
+  }, [near]);
 
   return (
     <video

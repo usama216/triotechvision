@@ -1,4 +1,10 @@
+import { LoopVideo } from "@/components/media/LoopVideo";
 import { SectionRule } from "@/components/ui/SectionRule";
+import { media } from "@/lib/media";
+
+/* Real portfolio stills for the bin; the monitor plays a preview the hero already loads. */
+const BIN = ["doc-wars", "travel-vlog-sample", "faceless-crisis-story", "podcast-full-episode", "th-awake-abroad", "doc-mega-projects", "explainer-vsl", "travel-vlog-3"];
+const MONITOR = "doc-mega-projects";
 
 /**
  * Editor-UI showpiece — inspired by the DOP portfolio's Premiere Pro cover.
@@ -118,28 +124,18 @@ export function TimelineShowcase() {
                 <div className="col-span-3 hidden bg-[#0b0f16] p-3 sm:block">
                   <p className="font-mono text-[9px] tracking-wider text-dim uppercase">Bin · 48 items</p>
                   <div className="mt-2.5 grid grid-cols-2 gap-1.5">
-                    {Array.from({ length: 8 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className="aspect-video rounded-[3px]"
-                        style={{
-                          background: `linear-gradient(135deg, hsl(${185 + i * 9} 45% ${14 + (i % 3) * 6}%), hsl(${205 + i * 7} 50% ${8 + (i % 4) * 4}%))`,
-                        }}
-                      />
+                    {BIN.map((id) => (
+                      // eslint-disable-next-line @next/next/no-img-element -- tiny decorative bin thumbnails
+                      <img key={id} src={media(`/media/work/${id}.jpg`)} alt="" loading="lazy" className="aspect-video w-full rounded-[3px] object-cover" />
                     ))}
                   </div>
                 </div>
 
                 <div className="col-span-12 bg-[#0b0f16] p-3 sm:col-span-6">
                   <div className="relative grid aspect-video place-items-center overflow-hidden rounded-[4px] bg-[radial-gradient(80%_80%_at_50%_10%,#123b40,#06090f)]">
-                    <div className="particles absolute inset-0 opacity-40" />
-                    <p className="display relative px-6 text-center text-[clamp(1.1rem,2.6vw,2rem)] text-paper">
-                      Turning vision
-                      <span className="block text-teal-bright">into impact.</span>
-                    </p>
+                    <LoopVideo src={media(`/media/work/${MONITOR}-preview.mp4`)} poster={media(`/media/work/${MONITOR}.jpg`)} mode="inview" className="absolute inset-0" />
                     {/* safe-area guides */}
                     <div className="absolute inset-[9%] rounded-[2px] border border-dashed border-white/15" />
-                    <span className="absolute top-2 left-2 font-mono text-[9px] text-paper/50">4K · 25p</span>
                   </div>
                   <div className="mt-2 flex items-center justify-between font-mono text-[10px]">
                     <span className="text-teal-bright">00:00:03:12</span>

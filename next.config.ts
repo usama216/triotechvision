@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 90],
     deviceSizes: [390, 640, 828, 1080, 1440, 1920],
+    // /media URLs carry ?v=<MEDIA_VERSION> (src/lib/media.ts) so swapped files never show stale copies
+    localPatterns: [
+      { pathname: "/media/**", search: "?v=2" },
+      { pathname: "/**", search: "" },
+    ],
     remotePatterns: [
       { protocol: "https", hostname: "i.ytimg.com" },
       { protocol: "https", hostname: "i.vimeocdn.com" },

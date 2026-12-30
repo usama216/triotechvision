@@ -7,10 +7,8 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { Process } from "@/components/home/Process";
-import { Retention } from "@/components/home/Retention";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { ServiceMenu } from "@/components/home/ServiceMenu";
-import { Showreel } from "@/components/home/Showreel";
 import { Testimonials } from "@/components/home/Testimonials";
 import { TimelineShowcase } from "@/components/home/TimelineShowcase";
 import { Tools } from "@/components/home/Tools";
@@ -27,7 +25,6 @@ export default function HomePage() {
     <>
       {schemas.length > 0 && <JsonLd data={schemas} />}
       <Hero />
-      <Showreel />
       <TrustStats />
       <ServiceMenu />
       <ContentsIndex />
@@ -35,7 +32,6 @@ export default function HomePage() {
       <VideoWall />
       <BeforeAfter index="02" />
       <TimelineShowcase />
-      <Retention />
       <SelectedWork index="05" />
       <Process index="06" />
       <Testimonials index="07" />
