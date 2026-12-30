@@ -62,7 +62,7 @@ export function organizationSchema() {
         name: site.name,
         legalName: site.legalName,
         url: site.url,
-        logo: { "@type": "ImageObject", url: absoluteUrl("/brand/logo-mark.svg"), width: 512, height: 512 },
+        logo: { "@type": "ImageObject", url: absoluteUrl("/brand/icon-512.png"), width: 512, height: 512 },
         image: absoluteUrl("/opengraph-image"),
         description: site.description,
         slogan: site.tagline,

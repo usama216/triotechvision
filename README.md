@@ -101,7 +101,7 @@ Add an object to `src/content/testimonials.ts` with the next `id`, the text **ex
 
 ## Before launch
 
-- [ ] Real logo SVG replaces the placeholder mark
+- [x] Official logo (client master PNG from Drive) in `public/brand/` + favicon/app icons in `src/app/`. A vector SVG from the designer would still be sharper for print
 - [x] Email: contact@triotechvision.com
 - [ ] `src/lib/site.ts`: WhatsApp number, Calendly URL, Instagram/Facebook/LinkedIn URLs
 - [ ] Certification badge images (`certifications[].badge`) and official tool icons (`tools.ts`)

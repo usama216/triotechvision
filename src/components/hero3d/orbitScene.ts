@@ -74,38 +74,50 @@ function readableBothSides(mat: THREE.MeshBasicMaterial) {
   };
 }
 
-/** the chevron mark (same geometry as <LogoMark>, viewBox 100×80), extruded */
+/**
+ * The official TrioTech Vision mark, extruded. Outline traced from the client master file
+ * (public/brand/logo-mark.png): four straight-edged pieces. Coordinates are in the master
+ * pixel space and get centred/flipped below; the blue-to-teal gradient runs bottom-left to top-right.
+ */
+const MARK_PIECES: [number, number][][] = [
+  [[228, 318], [828, 318], [1100, 835], [975, 1060], [695, 528], [610, 528], [480, 762]],
+  [[918, 318], [1396, 318], [1147, 762]],
+  [[1480, 318], [1728, 318], [980, 1632], [868, 1420]],
+  [[650, 612], [975, 1215], [868, 1420], [680, 1105], [385, 1105]],
+];
+const MARK_BLUE = new THREE.Color("#123a90");
+const MARK_TEAL = new THREE.Color("#169a9c");
+
 function buildLogo() {
-  const parts: [number, number][][] = [
-    [[0, 0], [34, 0], [50, 30], [50, 80]],
-    [[100, 0], [66, 0], [50, 30], [50, 80]],
-    [[34, 0], [66, 0], [50, 30]],
-  ];
-  const colors = ["#1f9e94", "#2f6fa6", "#0f4a63"];
+  const cx = 978;
+  const cy = 975;
+  const k = 1 / 15; // master px to scene units before the group scale (about 100 wide, as before)
   const group = new THREE.Group();
-  parts.forEach((pts, i) => {
-    const shape = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x - 50, 40 - y)));
-    const geo = new THREE.ExtrudeGeometry(shape, {
-      depth: i === 2 ? 16 : 22,
-      bevelEnabled: true,
-      bevelThickness: 2.2,
-      bevelSize: 1.4,
-      bevelSegments: 5,
-    });
-    geo.translate(0, 0, i === 2 ? -8 : -11);
-    const mat = new THREE.MeshPhysicalMaterial({
-      color: colors[i],
-      metalness: 0.65,
-      roughness: 0.2,
-      clearcoat: 1,
-      clearcoatRoughness: 0.08,
-      iridescence: 0.35,
-      iridescenceIOR: 1.4,
-      sheen: 0.4,
-      sheenColor: new THREE.Color("#52d8ca"),
-    });
-    group.add(new THREE.Mesh(geo, mat));
+  const mat = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    metalness: 0.35,
+    roughness: 0.28,
+    clearcoat: 1,
+    clearcoatRoughness: 0.08,
+    iridescence: 0.12,
+    iridescenceIOR: 1.3,
   });
+  const tmp = new THREE.Color();
+  for (const pts of MARK_PIECES) {
+    const shape = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2((x - cx) * k, (cy - y) * k)));
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: 14, bevelEnabled: true, bevelThickness: 2, bevelSize: 1.2, bevelSegments: 5 });
+    geo.translate(0, 0, -7);
+    // diagonal gradient: bottom-left blue to top-right teal, like the master artwork
+    const pos = geo.getAttribute("position");
+    const colors = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      const t = THREE.MathUtils.clamp((pos.getX(i) / 100 + pos.getY(i) / 88) * 0.5 + 0.5, 0, 1);
+      tmp.copy(MARK_BLUE).lerp(MARK_TEAL, t);
+      colors.set([tmp.r, tmp.g, tmp.b], i * 3);
+    }
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    group.add(new THREE.Mesh(geo, mat));
+  }
   group.scale.setScalar(0.03);
   return group;
 }

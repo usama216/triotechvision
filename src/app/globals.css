@@ -122,15 +122,6 @@
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
   }
 
-  /* ── logo assemble animation ── */
-  .logo-anim .logo-wing-l { animation: logo-in-l 1.1s var(--ease-out-expo) both 0.15s; }
-  .logo-anim .logo-wing-r { animation: logo-in-r 1.1s var(--ease-out-expo) both 0.25s; }
-  .logo-anim .logo-key { animation: logo-in-key 0.9s var(--ease-out-expo) both 0.7s; }
-  .logo-anim .logo-sweep { animation: logo-sweep 3.2s ease-in-out 1.4s infinite; }
-  @keyframes logo-in-l { from { transform: translate(-26px, 10px) rotate(-8deg); opacity: 0; } }
-  @keyframes logo-in-r { from { transform: translate(26px, 10px) rotate(8deg); opacity: 0; } }
-  @keyframes logo-in-key { from { transform: translateY(-22px); opacity: 0; } }
-  @keyframes logo-sweep { 0% { transform: translateX(0); } 45%, 100% { transform: translateX(220px); } }
 
   /* soft rotating conic glow behind showreel / CTA */
   .glow-ring {
