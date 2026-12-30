@@ -15,7 +15,7 @@ export const site = {
     "TrioTech Vision is a Top Rated video editing agency for Meta & TikTok ads, UGC, short-form, podcasts and YouTube. 24–48 hour turnaround, 300+ projects, 10M+ views.",
   disciplines: ["Ads", "UGC", "Short-form", "Podcast", "YouTube"],
 
-  email: "hello@triotechvision.com", // PLACEHOLDER
+  email: "contact@triotechvision.com",
   whatsapp: "", // PLACEHOLDER: digits only with country code, e.g. 923001234567
   calendly: "", // PLACEHOLDER: https://calendly.com/…
   address: { locality: "", region: "", country: "PK" },

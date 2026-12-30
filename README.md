@@ -102,7 +102,8 @@ Add an object to `src/content/testimonials.ts` with the next `id`, the text **ex
 ## Before launch
 
 - [ ] Real logo SVG replaces the placeholder mark
-- [ ] `src/lib/site.ts`: email, WhatsApp number, Calendly URL, Instagram/Facebook/LinkedIn URLs
+- [x] Email: contact@triotechvision.com
+- [ ] `src/lib/site.ts`: WhatsApp number, Calendly URL, Instagram/Facebook/LinkedIn URLs
 - [ ] Certification badge images (`certifications[].badge`) and official tool icons (`tools.ts`)
 - [x] Real portfolio and before/after videos (from the client's Drive links) are in
 - [ ] Showreel: the section was removed with its dummy video. When the client sends a real one, restore `src/components/home/Showreel.tsx` from git history (commit ff272c8) and add a `showreel` entry to `portfolio.json`
